@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acme Roasters — a completely unrelated third-party site</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        background: #fbf8f3;
+        color: #2b241b;
+      }
+      header {
+        padding: 48px 24px 24px;
+        text-align: center;
+        border-bottom: 1px solid #e7ddcb;
+      }
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+      }
+      header p {
+        margin: 0;
+        color: #6b5f4d;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      section h2 {
+        font-size: 22px;
+        margin-bottom: 24px;
+      }
+      .note {
+        max-width: 960px;
+        margin: 24px auto 0;
+        padding: 12px 24px;
+        font-family: -apple-system, sans-serif;
+        font-size: 13px;
+        color: #8a7c63;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Acme Roasters</h1>
+      <p>Small-batch coffee, roasted weekly.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>What our customers say</h2>
+
+        <!--
+          This is the actual embed a customer of the testimonial platform
+          would paste onto their own site. Everything below this comment,
+          up to and including the <script> tag, is copy-pasteable as-is.
+        -->
+        <script
+          src="http://localhost:4000/widget.js"
+          data-api-base="http://localhost:4000"
+          data-accent="#b5651d"
+          data-limit="6"
+        ></script>
+      </section>
+    </main>
+
+    <p class="note">
+      This page is a plain static HTML file with no build step, standing in for a
+      third-party website. It proves the widget renders correctly outside the
+      React app, using only the &lt;script&gt; tag above. Requires the API server
+      running locally at localhost:4000 (see the repo README).
+    </p>
+  </body>
+</html>

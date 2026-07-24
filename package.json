@@ -1,0 +1,5 @@
+{
+  "name": "testimonial-platform",
+  "private": true,
+  "description": "SDE-1 take-home: testimonial collection, moderation, wall, and embeddable widget. See README.md. This file exists mainly as a project-root marker for npm/npx — client/ and server/ are independent npm packages, not a workspace."
+}

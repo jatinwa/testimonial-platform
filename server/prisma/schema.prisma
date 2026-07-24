@@ -1,0 +1,30 @@
+generator client {
+  provider      = "prisma-client-js"
+  // This repo is developed from WSL but the same node_modules directory is
+  // reachable from native Windows too (both point at the same C:\ files) —
+  // bundling both engines means `npx prisma generate` only has to run once,
+  // regardless of which side you run the server from.
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// status is a plain string ("pending" | "approved" | "rejected"), validated in
+// src/validation.js — Prisma's SQLite connector does not support native enums.
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  text      String
+  rating    Int
+  photoUrl  String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
